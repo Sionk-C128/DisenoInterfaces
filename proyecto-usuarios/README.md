@@ -67,16 +67,13 @@ Después se abre http://localhost:5173/ y se pulsa **Mostrar Usuarios**.
 - Comprobé que la API envía la cabecera `Access-Control-Allow-Origin: http://localhost:5173`.
 - Al pulsar «Mostrar Usuarios» en el cliente aparecen las 12 tarjetas con foto, nombre, fecha y email.
 - Con la API apagada, al pulsar el botón aparece el mensaje «No se pudieron cargar los usuarios. Inténtalo de nuevo.».
-- Instalé el paquete `.tgz` en el cliente y la aplicación siguió funcionando.
 - Después de añadir el email, comprobé que se ve en la API y en la lista.
 
 ## Preguntas
 
 ### 1. ¿Qué criterio de usabilidad o accesibilidad has aplicado en tu prototipo y por qué elegiste esos controles y colores?
 
-He aplicado sobre todo el contraste de los colores y que la acción principal se entienda. Solo hay un botón, «Mostrar Usuarios», porque lo único que se puede hacer es cargar la lista, y lo puse justo debajo del título para que sea lo primero que se ve. Los textos blancos del título y del botón llevan un contorno negro para que se lean bien sobre el gris y el azul, y el botón cambia de color al pasar el ratón. Cada alumno tiene su tarjeta con los datos siempre en el mismo orden.
-
-En el código también añadí cosas de accesibilidad: las fotos tienen texto alternativo (`alt`), el botón se marca con un borde negro cuando llegas con el tabulador, el mensaje de error tiene `role="alert"` y la lista tiene `aria-live="polite"` para que un lector de pantalla avise cuando se cargan los usuarios.
+He elegido los colores porque eran más simples, fáciles y rápidos de utilizar, al igual que la tipografía, que está reciclada de un trabajo anterior. El botón es azul para que destaque y llame la atención, ya que es el elemento principal con el que interactúa el usuario. También he buscado que los textos sean fáciles de leer y que la información esté bien organizada.
 
 ### 2. ¿Qué ocurre en tu código desde que pulsas el botón hasta que aparece la lista de usuarios?
 
@@ -90,7 +87,3 @@ En el código también añadí cosas de accesibilidad: las fotos tienen texto al
 ### 3. ¿Qué es CORS y por qué tu API necesita configurarlo para que el cliente del puerto 5173 pueda llamarla?
 
 CORS es una protección del navegador que impide que una página lea datos de otro origen. Mi cliente está en el puerto 5173 y mi API en el 3000, y para el navegador son orígenes distintos. Por eso la API envía la cabecera `Access-Control-Allow-Origin: http://localhost:5173`, que le dice al navegador que ese cliente tiene permiso para usar sus datos. También responde a las peticiones `OPTIONS`, que el navegador puede mandar antes para preguntar si tiene permiso.
-
-## Campo email
-
-He añadido un campo `email` a cada usuario de la API y lo muestro en la lista, debajo de la fecha de nacimiento. Si un usuario no tuviera email, la tarjeta simplemente no lo muestra.
