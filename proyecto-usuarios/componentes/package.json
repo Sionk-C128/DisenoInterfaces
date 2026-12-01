@@ -1,0 +1,10 @@
+{
+  "name": "usuarios-componentes",
+  "version": "1.0.0",
+  "description": "Componentes React para cargar y mostrar usuarios desde una API",
+  "main": "index.js",
+  "type": "module",
+  "files": ["index.js", "src"],
+  "peerDependencies": { "react": ">=18" },
+  "license": "ISC"
+}
